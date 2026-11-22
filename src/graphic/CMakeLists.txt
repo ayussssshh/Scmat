@@ -1,5 +1,6 @@
 add_library(graphic STATIC
     window.c
+    framebuffer.c
 )
 
 target_include_directories(graphic PUBLIC ${PROJECT_SOURCE_DIR}/src)
