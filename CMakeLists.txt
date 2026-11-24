@@ -11,3 +11,4 @@ find_package(SDL3 REQUIRED CONFIG)
 
 add_subdirectory(src/graphic)
 add_subdirectory(src/app)
+add_subdirectory(src/mathlib)
