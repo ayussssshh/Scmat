@@ -10,3 +10,5 @@ target_include_directories(mathlib PUBLIC
 target_compile_options(mathlib PRIVATE
     -Wall -Wextra
 )
+
+target_link_libraries(mathlib PUBLIC m)

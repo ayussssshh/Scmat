@@ -1,5 +1,6 @@
 #pragma  once
 
+#include "vec3.h"
 
 #include <stddef.h>
 
@@ -25,3 +26,12 @@ typedef struct{
     size_t i, j;
 } Index;
 
+
+
+Matrix4 mat4_identity(void);
+Matrix4 mat4_mul(Matrix4 a, Matrix4 b);
+Vector4 mat4_mul_vec4(Matrix4 mat, Vector4 vec);
+Matrix4 mat4_translate(float tx, float ty, float tz);
+Matrix4 mat4_scale(float sx, float sy, float sz);
+Matrix4 mat4_rotate(float x_angle, float y_angle, float z_angle);
+Matrix4 mat4_model(Vector3 position, Vector3 rotation, Vector3 scale);
