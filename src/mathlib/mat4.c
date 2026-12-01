@@ -138,3 +138,36 @@ Matrix4 mat4_model(Vector3 position, Vector3 rotation, Vector3 scale){
     return mat4_mul(mat4_mul(translate, rotate), scaled);
 
 }
+
+
+
+
+Matrix4 mat4_look_at(Vector3 eye, Vector3 target, Vector3 up){
+
+    Vector3 Direction = vec_normalize(vec_sub(eye, target));
+    Vector3 right = vec_normalize(vec_cross(up, Direction));
+    Vector3 true_Up = vec_cross(Direction, right);
+
+    Matrix4 a = mat4_identity();
+    a.m[0] = right.x;
+    a.m[1] = right.y;
+    a.m[2] = right.z;
+    a.m[4] = true_Up.x;
+    a.m[5] = true_Up.y;
+    a.m[6] = true_Up.z;
+    a.m[8] = Direction.x;
+    a.m[9] = Direction.y;
+    a.m[10] = Direction.z;
+
+    Matrix4 b = mat4_identity();
+    b.m[3] = -eye.x;
+    b.m[7] = -eye.y;
+    b.m[11] = -eye.z;
+
+    return mat4_mul(a, b);
+
+}
+
+
+
+// write the prespective matrix 
