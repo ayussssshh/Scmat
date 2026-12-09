@@ -62,7 +62,9 @@ typedef struct Parser{
 } Parser;
 
 
-enum {EXPR_VAR_X, EXPR_VAR_Y, EXPR_VAR_T, EXPR_VAR_COUNT};
+
+
+static const char *VAR_NAMES[EXPR_VAR_COUNT] = { "x", "y", "t" };
 
 
 Node *make_num(float value);

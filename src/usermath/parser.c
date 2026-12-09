@@ -111,8 +111,6 @@ void node_destroy(Node *n){
 
 #define MAX_DEPTH 256
 
-static const char *VAR_NAMES[EXPR_VAR_COUNT] = { "x", "y", "t" };
-
 static Node *parse_expr(Parser *p);
 static Node *parse_term(Parser *p);
 static Node *parse_unary(Parser *p);

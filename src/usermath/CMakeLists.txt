@@ -31,3 +31,7 @@ add_test(NAME lexer COMMAND lexer_test)
 add_executable(parser_test tests/test_parser.c)
 target_link_libraries(parser_test PRIVATE usermath)
 add_test(NAME parser COMMAND parser_test)
+
+add_executable(expr_test tests/test_expr.c)
+target_link_libraries(expr_test PRIVATE usermath)
+add_test(NAME expr COMMAND expr_test)
