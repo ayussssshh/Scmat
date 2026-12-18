@@ -18,7 +18,7 @@ static void put(Out *o, const char *fmt, ...) {
     if (n > 0) o->len += (size_t)n;
 }
 
-static const char *VAR_NAMES[] = { "x", "y", "t" };
+//static const char *VAR_NAMES[] = { "x", "y", "t" };
 
 static void print_tree(const Node *n, Out *o);
 

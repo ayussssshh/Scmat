@@ -7,6 +7,9 @@
 #include <string.h>
 
 
+const char *const VAR_NAMES[EXPR_VAR_COUNT] = { "x", "y", "z", "u", "v" };
+
+
 
 static const Token *peek(const Parser *p) {
     return &p->tok[p->i];

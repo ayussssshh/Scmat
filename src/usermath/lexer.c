@@ -44,6 +44,12 @@ static bool single_char_token(char c, TokenType *out) {
   case ',':
     *out = TOK_COMMA;
     return true;
+  case '=':
+    *out = TOK_EQUAL;
+    return true;
+  case ';':
+    *out = TOK_SEMICOL;
+    return true;
   default:
     return false;
   }
@@ -54,6 +60,7 @@ Token *lex(const char *text, int *count, ExprError *err) {
   size_t cap = strlen(text) + 1;
 
   Token *tok = malloc(cap * sizeof(Token));
+
 
   if (!tok) {
     expr_set_error(err, 0, "out of memory");
@@ -123,6 +130,7 @@ Token *lex(const char *text, int *count, ExprError *err) {
 
   emit(tok, &n, TOK_END, i, 0.0f);
   *count = n;
+  tok[0].cap = (size_t)n;
   return tok;
 }
 

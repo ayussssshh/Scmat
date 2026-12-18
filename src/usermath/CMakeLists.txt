@@ -3,6 +3,7 @@ add_library(usermath STATIC
     lexer.c
     funcs.c
     parser.c
+    classifier.c
 )
 
 target_include_directories(usermath PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
@@ -35,3 +36,7 @@ add_test(NAME parser COMMAND parser_test)
 add_executable(expr_test tests/test_expr.c)
 target_link_libraries(expr_test PRIVATE usermath)
 add_test(NAME expr COMMAND expr_test)
+
+add_executable(classifier_test tests/test_classifier.c)
+target_link_libraries(classifier_test PRIVATE usermath)
+add_test(NAME classifier COMMAND classifier_test)
